@@ -8,9 +8,10 @@ import { fs, util } from './vortex-api.js';
  *
  * @returns {Promise.<string>} Resolves to the game install path.
  */
-export function findGame() {
-    return util.GameStoreHelper.findByAppId([STEAMAPP_ID])
-        .then((game) => game.gamePath);
+export async function findGame() {
+    const game = await util.GameStoreHelper.findByAppId([STEAMAPP_ID]);
+
+    return game.gamePath;
 }
 
 /**
