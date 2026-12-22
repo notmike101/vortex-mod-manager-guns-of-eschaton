@@ -20,7 +20,7 @@ import { selectors, util } from './vortex-api.js';
  * @typedef {object} VortexContext
  * @property {{getState: function(): object}} api - The Vortex API facade.
  * @property {function(object): void} registerGame - Registers a game definition.
- * @property {function(string, number, function(string): boolean, function(): string, function(Array.<object>): Promise.<boolean>, object): void} registerModType - Registers a mod type.
+ * @property {function(string, number, function(string): boolean, function(object): string, function(Array.<object>): Promise.<boolean>, object): void} registerModType - Registers a mod type.
  * @property {function(string, number, function(Array.<string>, string): Promise.<object>, function(Array.<string>): Promise.<object>): void} registerInstaller - Registers an installer.
  */
 
