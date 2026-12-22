@@ -62,7 +62,7 @@ Flat repo — runtime modules live at root. Only three subdirectories:
 
 - `test/` — behavior harness (never deployed)
 - `.github/workflows/` — release workflow (never deployed)
-- `.omp/` — agent tooling config (tracked, never deployed)
+- `.omp/` — agent tooling config (local, gitignored, never deployed)
 
 ## Development Commands
 
