@@ -7,12 +7,30 @@ import { toPosix } from './utils.js';
 const MOD_FILE_EXT = '.pak';
 
 /**
+ * @typedef {object} InstallerTestResult
+ * @property {boolean} supported - True when the archive contains .pak files.
+ * @property {Array.<string>} requiredFiles - Files that must be present; always empty.
+ */
+
+/**
+ * @typedef {object} InstallerInstruction
+ * @property {'copy'} type - Always 'copy' for pak installs.
+ * @property {string} source - The path inside the archive.
+ * @property {string} destination - The path inside ~mods.
+ */
+
+/**
+ * @typedef {object} InstallResult
+ * @property {Array.<InstallerInstruction>} instructions - The copy instructions.
+ */
+
+/**
  * Test whether an archive contains .pak mod files for this game.
  *
  * @param {Array.<string>} files - The archive file list.
  * @param {string} gameId - The game being installed into.
  *
- * @returns {Promise.<object>} Resolves to a Vortex installer test result.
+ * @returns {Promise.<InstallerTestResult>} Resolves to a Vortex installer test result.
  */
 export function testPakContent(files, gameId) {
     const supported = gameId === GAME_ID
@@ -29,7 +47,7 @@ export function testPakContent(files, gameId) {
  *
  * @param {Array.<string>} files - The archive file list.
  *
- * @returns {Promise.<object>} Resolves to an object of copy instructions.
+ * @returns {Promise.<InstallResult>} Resolves to an object of copy instructions.
  */
 export function installPakContent(files) {
     /* Deploy everything found at the level of the first .pak in the archive

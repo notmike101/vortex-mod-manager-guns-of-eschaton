@@ -15,9 +15,19 @@ import { UE4SS_MODTYPE, installUE4SSContent, isUE4SSInstruction, testUE4SSConten
 import { selectors, util } from './vortex-api.js';
 
 /**
+ * The subset of Vortex's extension context this extension uses.
+ *
+ * @typedef {object} VortexContext
+ * @property {{getState: function(): object}} api - The Vortex API facade.
+ * @property {function(object): void} registerGame - Registers a game definition.
+ * @property {function(string, number, function(string): boolean, function(): string, function(Array.<object>): Promise.<boolean>, object): void} registerModType - Registers a mod type.
+ * @property {function(string, number, function(Array.<string>, string): Promise.<object>, function(Array.<string>): Promise.<object>): void} registerInstaller - Registers an installer.
+ */
+
+/**
  * Register the game, mod types and installers with Vortex.
  *
- * @param {object} context - The Vortex extension context.
+ * @param {VortexContext} context - The Vortex extension context.
  *
  * @returns {boolean} True once registration is complete.
  */

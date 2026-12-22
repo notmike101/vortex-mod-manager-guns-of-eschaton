@@ -14,9 +14,16 @@ export function findGame() {
 }
 
 /**
+ * A Vortex discovery record for the installed game.
+ *
+ * @typedef {object} GameDiscovery
+ * @property {string} path - The game install path.
+ */
+
+/**
  * Create the ~mods folder inside a discovered installation.
  *
- * @param {object} discovery - The Vortex discovery record.
+ * @param {GameDiscovery} discovery - The Vortex discovery record.
  *
  * @returns {Promise} Resolves once the folder exists.
  */

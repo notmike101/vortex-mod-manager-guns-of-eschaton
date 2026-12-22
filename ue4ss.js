@@ -6,6 +6,25 @@ import { findWrapperDir, toPosix } from './utils.js';
 export const UE4SS_MODTYPE = 'gunsofeschaton-ue4ss';
 
 /**
+ * @typedef {object} InstallerTestResult
+ * @property {boolean} supported - True when the archive contains UE4SS files.
+ * @property {Array.<string>} requiredFiles - Files that must be present; always empty.
+ */
+
+/**
+ * @typedef {object} InstallerInstruction
+ * @property {string} type - Either 'copy' or 'setmodtype'.
+ * @property {string} [source] - The path inside the archive (copy instructions).
+ * @property {string} [destination] - The deployed path (copy instructions).
+ * @property {string} [value] - The mod type id (setmodtype instructions).
+ */
+
+/**
+ * @typedef {object} InstallResult
+ * @property {Array.<InstallerInstruction>} instructions - The deploy instructions.
+ */
+
+/**
  * Test whether a file belongs to a UE4SS loader/mod archive layout.
  *
  * @param {string} file - POSIX-normalized file path.
@@ -29,7 +48,7 @@ export function isUE4SSFile(file) {
  * @param {Array.<string>} files - The archive file list.
  * @param {string} gameId - The game being installed into.
  *
- * @returns {Promise.<object>} Resolves to a Vortex installer test result.
+ * @returns {Promise.<InstallerTestResult>} Resolves to a Vortex installer test result.
  */
 export function testUE4SSContent(files, gameId) {
     const supported = gameId === GAME_ID
@@ -50,7 +69,7 @@ export function testUE4SSContent(files, gameId) {
  *
  * @param {Array.<string>} files - The archive file list.
  *
- * @returns {Promise.<object>} Resolves to an object of copy instructions.
+ * @returns {Promise.<InstallResult>} Resolves to an object of copy instructions.
  */
 export function installUE4SSContent(files) {
     const normalized = files.map(toPosix);
@@ -84,7 +103,7 @@ export function installUE4SSContent(files) {
 /**
  * Test whether instructions only touch the UE4SS mod layout.
  *
- * @param {Array.<object>} instructions - Vortex installer instructions.
+ * @param {Array.<InstallerInstruction>} instructions - Vortex installer instructions.
  *
  * @returns {boolean} True when every instruction targets the UE4SS layout.
  */

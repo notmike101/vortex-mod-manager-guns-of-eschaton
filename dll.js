@@ -11,6 +11,25 @@ const DLL_PROXY_FILES = ['version.dll'];
 export const DLL_MODTYPE = 'gunsofeschaton-dll';
 
 /**
+ * @typedef {object} InstallerTestResult
+ * @property {boolean} supported - True when the archive contains DLL proxy files.
+ * @property {Array.<string>} requiredFiles - Files that must be present; always empty.
+ */
+
+/**
+ * @typedef {object} InstallerInstruction
+ * @property {string} type - Either 'copy' or 'setmodtype'.
+ * @property {string} [source] - The path inside the archive (copy instructions).
+ * @property {string} [destination] - The deployed path (copy instructions).
+ * @property {string} [value] - The mod type id (setmodtype instructions).
+ */
+
+/**
+ * @typedef {object} InstallResult
+ * @property {Array.<InstallerInstruction>} instructions - The deploy instructions.
+ */
+
+/**
  * Test whether a file is a DLL proxy module.
  *
  * @param {string} file - POSIX-normalized file path.
@@ -29,7 +48,7 @@ export function isDLLProxyFile(file) {
  * @param {Array.<string>} files - The archive file list.
  * @param {string} gameId - The game being installed into.
  *
- * @returns {Promise.<object>} Resolves to a Vortex installer test result.
+ * @returns {Promise.<InstallerTestResult>} Resolves to a Vortex installer test result.
  */
 export function testDLLContent(files, gameId) {
     const supported = gameId === GAME_ID
@@ -46,7 +65,7 @@ export function testDLLContent(files, gameId) {
  *
  * @param {Array.<string>} files - The archive file list.
  *
- * @returns {Promise.<object>} Resolves to an object of copy instructions.
+ * @returns {Promise.<InstallResult>} Resolves to an object of copy instructions.
  */
 export function installDLLContent(files) {
     const normalized = files.map(toPosix).filter((file) => !file.endsWith('/'));
@@ -69,7 +88,7 @@ export function installDLLContent(files) {
 /**
  * Test whether all copy instructions target DLL proxy files.
  *
- * @param {Array.<object>} instructions - Vortex installer instructions.
+ * @param {Array.<InstallerInstruction>} instructions - Vortex installer instructions.
  *
  * @returns {boolean} True when every copy instruction is a DLL proxy.
  */
