@@ -145,9 +145,11 @@ git push origin v0.1.0
 - Keep `.github/workflows/*` edits in a commit of their own, separate from code
   changes: GitHub App identities are rejected pushing workflow files without the
   `workflows` permission, and a mixed commit stalls the whole push.
-- Keep the checkout synced: `git fetch origin --prune --tags` and fast-forward local
-  `main` to `origin/main` at session start and before branching — working off a stale
-  local `main` has caused an 11-commit drift before.
+- Keep the checkout synced: `git fetch origin --prune --tags` and compare local `main`
+  with `origin/main` at session start and before branching — working off a stale
+  local `main` has caused an 11-commit drift before. Never move the shared checkout's
+  HEAD yourself: branch off `origin/main` in a worktree, or ask the user to
+  fast-forward the shared checkout.
 - When a merged branch is deleted (local or remote), also remove its worktree
   (`git worktree remove <path>`, then `git worktree prune`); never leave orphaned
   worktrees or branches behind.
