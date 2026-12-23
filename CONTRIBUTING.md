@@ -25,7 +25,7 @@ You do not need to know the Vortex API to start. We do not promise review turnar
 Requirements: Node.js >= 22 (CI uses 22) and Git. The lint gate needs nothing else; the behavior suite additionally needs the game installed.
 
 ```sh
-git clone https://github.com/notmike101/vortex-mod-manager-guns-of-eschaton.git
+git clone https://github.com/notmike101/vortex-mod-manager-guns-of-eschaton.git vortex-game-extension
 cd vortex-game-extension
 npm ci          # dev tooling only; the extension itself has zero runtime dependencies
 npm run lint    # eslint --max-warnings 0 — the gate every PR must pass
