@@ -43,11 +43,15 @@ Try it in Vortex: copy the release files (the list in `.github/workflows/release
 
 ## Code conventions
 
-Read [`AGENTS.md`](AGENTS.md) first — it is the module map and the rule source: flat ESM modules, JSDoc on every function, import ordering, the unicorn bans, no try/catch in runtime modules, and the rule that `vortex-api.js` is the only CJS bridge. Invariants worth memorizing:
+Day to day the linter is the rule source: `npm run lint` (`--max-warnings 0`) enforces style, import ordering, JSDoc coverage and the banned patterns, so a clean run is your baseline. Three invariants are not lint-enforced, so keep them in mind:
 
 - Every new runtime source file must be added to the zip list in `.github/workflows/release.yml`.
 - Normalize paths with `toPosix` before any `path.posix` prefix math.
 - Installer priorities stay in the 20-100 band (smaller number wins).
+
+### If you contribute with an AI agent
+
+[`AGENTS.md`](AGENTS.md) is an instruction aimed at AI coding agents, not human onboarding: it is the module map, the full conventions list (flat ESM modules, JSDoc on every function, the unicorn bans, no try/catch in runtime modules, `vortex-api.js` as the only CJS bridge) and the testing mechanics (stub order, hardcoded `GAME_ROOT`). Point your assistant at `AGENTS.md` before it edits anything; where it and this guide disagree, `AGENTS.md` wins.
 
 ## Pull requests
 
@@ -58,6 +62,6 @@ Read [`AGENTS.md`](AGENTS.md) first — it is the module map and the rule source
 
 ## References one link away
 
-- [`AGENTS.md`](AGENTS.md) — architecture, conventions and testing details.
+- [`AGENTS.md`](AGENTS.md) — **AI-agent instruction**: module map, conventions and testing mechanics. Humans may skip it; AI assistants must read it.
 - [`README.md`](README.md) — install and usage.
 - Vortex wiki: [packaging](https://github.com/Nexus-Mods/Vortex/wiki/How-to-package-a-game-extension), [testing](https://github.com/Nexus-Mods/Vortex/wiki/How-to-test-a-game-extension) and [uploading](https://github.com/Nexus-Mods/Vortex/wiki/How-to-upload-an-extension-to-nexus) game extensions.
