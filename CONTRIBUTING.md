@@ -56,6 +56,7 @@ AI agents: read and follow [`AGENTS.md`](AGENTS.md) before making changes — it
 ## Pull requests
 
 - Branch from `main`; one milestone per PR; keep the diff focused.
+- Follow `.github/pull_request_template.md` exactly: keep every section heading and checkbox, fill each section in, and do not delete, rename or reorder them. PRs that skip or trim the template get sent back.
 - Run `npm run lint` — and `node test/harness.js` if you have the game — before opening. The PR template checklist applies.
 - A reviewer needs: what changed, how you tested it, and the gate output.
 - Releases are cut by `v*` tags only; GitHub Actions builds the release zip from the tagged tree.
