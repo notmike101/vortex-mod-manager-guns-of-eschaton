@@ -140,6 +140,10 @@ git push origin v1.2.0
 - Keep `.github/workflows/*` edits in a commit of their own, separate from code
   changes: GitHub App identities are rejected pushing workflow files without the
   `workflows` permission, and a mixed commit stalls the whole push.
+- Pull requests follow `.github/pull_request_template.md` exactly: keep every
+  section heading and checkbox, fill each section in, and do not delete, rename
+  or reorder them. A PR that skips or trims the template is not reviewable and
+  gets sent back.
 
 ## Testing & QA
 
