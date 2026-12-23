@@ -1,6 +1,7 @@
 {
-  "name": "Game: Guns of Eschaton",
+  "name": "Guns of Eschaton",
   "author": "notmike101",
-  "version": "1.1.0",
-  "description": "Support for Guns of Eschaton: .pak mods deploy to DG/Content/Paks/~mods; UE4SS loader/mod archives and DLL proxy mods (version.dll) deploy under DG/Binaries/Win64"
+  "version": "0.1.0",
+  "description": "Support for Guns of Eschaton: .pak mods deploy to DG/Content/Paks/~mods; UE4SS loader/mod archives and DLL proxy mods (version.dll) deploy under DG/Binaries/Win64",
+  "gameId": 10478
 }

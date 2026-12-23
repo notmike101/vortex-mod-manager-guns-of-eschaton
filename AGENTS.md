@@ -127,12 +127,19 @@ git push origin v1.2.0
   unflagged `require(esm)` and fails to load the ESM entry. The floor is documented,
   not enforced in code.
 - **Deployment:** unzip/copy the 11 release files into
-  `%APPDATA%\Vortex\plugins\game-guns-of-eschaton\` and restart Vortex. `package.json`
-  must sit next to `index.js`, or Vortex parses the entry as CommonJS (`SyntaxError`).
+  `%APPDATA%\Vortex\plugins\Guns of Eschaton Vortex Extension\` and restart Vortex.
+  `package.json` must sit next to `index.js`, or Vortex parses the entry as
+  CommonJS (`SyntaxError`).
 - **Dev runtime:** Node >= 22 (CI uses 22); npm with the committed lockfile (CI runs
   `npm ci`).
 - No bundler, no transpile, no build step; zero runtime dependencies.
-- Git: `main` branch; releases are cut by `v*` tags only.
+- Git: feature branches with PRs into `main`; releases are cut by `v*` tags only.
+- Commit verified changes immediately after their gates pass — never leave a
+  working tree holding uncommitted work. Agent commits go through the session's
+  selective-commit namespace so only agent-authored lines are staged.
+- Keep `.github/workflows/*` edits in a commit of their own, separate from code
+  changes: GitHub App identities are rejected pushing workflow files without the
+  `workflows` permission, and a mixed commit stalls the whole push.
 
 ## Testing & QA
 
@@ -143,9 +150,9 @@ git push origin v1.2.0
   which fires `require('vortex-api')` at module-eval time. (`Module._load` patching
   does not work for ESM.)
 - **Cannot run in CI or on machines without the game:** `GAME_ROOT` is hardcoded
-  (`C:/Games/steam/steamapps/common/GunsOfEschaton`) and the `gameart.jpg` dimension
+  (`C:/Games/steam/steamapps/common/GunsOfEschaton`) and the `gameart.png` dimension
   check shells out to Windows PowerShell. CI runs lint only.
-- `gameart.jpg` must stay exactly 640x360 (asserted; Vortex requirement).
+- `gameart.png` must stay exactly 640x360 and at most 1 MB (asserted; Nexus packaging requirement).
 - Adding tests: append a numbered-comment section inside `run()`. Registrations are
   captured automatically into `registered.{games,installers,modTypes}`; locate entries
   by name (`registered.installers.find((i) => i.name === 'gunsofeschaton-pak')`) or by

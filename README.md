@@ -7,8 +7,8 @@ mods into `DG/Binaries/Win64`.
 ## Install
 
 1. Download the latest release zip.
-2. Unzip it into `%APPDATA%\Vortex\plugins\game-guns-of-eschaton\` (create the folder
-   if it does not exist).
+2. Unzip it into `%APPDATA%\Vortex\plugins\Guns of Eschaton Vortex Extension\` (create
+   the folder if it does not exist).
 3. Restart Vortex.
 
 The folder must contain `package.json` next to `index.js`: the extension is authored in

@@ -38,7 +38,7 @@ jobs:
             ue4ss.js \
             dll.js \
             info.json \
-            gameart.jpg
+            gameart.png
 
       - name: Create GitHub release
         env:
@@ -47,4 +47,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             "guns-of-eschaton-vortex-${GITHUB_REF_NAME}.zip" \
             --title "Guns of Eschaton Vortex extension $GITHUB_REF_NAME" \
-            --notes "Unzip into %APPDATA%\\Vortex\\plugins\\game-guns-of-eschaton\\ and restart Vortex."
+            --notes "Unzip into %APPDATA%\\Vortex\\plugins\\Guns of Eschaton Vortex Extension\\ and restart Vortex."

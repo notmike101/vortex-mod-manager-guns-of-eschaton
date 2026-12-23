@@ -128,13 +128,13 @@ const context = {
 };
 
 /**
- * Read the pixel dimensions of a JPEG via PowerShell System.Drawing.
+ * Read the pixel dimensions of an image (JPEG or PNG) via PowerShell System.Drawing.
  *
- * @param {string} file - The path to the JPEG file.
+ * @param {string} file - The path to the image file.
  *
  * @returns {object} An object with w and h pixel dimensions.
  */
-function jpegSize(file) {
+function imageSize(file) {
     const out = execFileSync('powershell', ['-NoProfile', '-Command',
         `Add-Type -AssemblyName System.Drawing; $i=[System.Drawing.Image]::FromFile('${file.replaceAll('\'', '\'\'')}')`
         + `; Write-Output "$($i.Width)x$($i.Height)"; $i.Dispose()`],
@@ -159,7 +159,7 @@ async function run() {
     assert.strictEqual(game.id, 'gunsofeschaton');
     assert.strictEqual(game.name, 'Guns of Eschaton');
     assert.strictEqual(game.mergeMods, true);
-    assert.strictEqual(game.logo, 'gameart.jpg');
+    assert.strictEqual(game.logo, 'gameart.png');
     assert.strictEqual(game.executable(), 'GunsOfEschaton.exe');
     assert.strictEqual(game.queryModPath(), path.join('DG', 'Content', 'Paks', '~mods'));
     assert.strictEqual(game.environment.SteamAPPId, '3734220');
@@ -170,14 +170,15 @@ async function run() {
         assert.ok(fs.existsSync(path.join(GAME_ROOT, f)), `missing requiredFile: ${f}`);
     }
 
-    // 3. gameart.jpg exists at 640x360
-    const art = fileURLToPath(new URL('../gameart.jpg', import.meta.url));
+    // 3. gameart.png exists at 640x360 and at most 1 MB (Nexus packaging spec)
+    const art = fileURLToPath(new URL('../gameart.png', import.meta.url));
 
-    assert.ok(fs.existsSync(art), 'missing gameart.jpg');
-    const { w, h } = jpegSize(art);
+    assert.ok(fs.existsSync(art), 'missing gameart.png');
+    const { w, h } = imageSize(art);
 
     assert.strictEqual(w, 640);
     assert.strictEqual(h, 360);
+    assert.ok(fs.statSync(art).size <= 1_024 * 1_024, 'gameart.png exceeds 1 MB');
 
     // 4. findGame discovers the real game via the stubbed store helper
     const found = await game.queryPath();

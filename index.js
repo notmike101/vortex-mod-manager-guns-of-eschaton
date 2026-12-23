@@ -44,7 +44,7 @@ export default function main(context) {
          * @returns {string} The relative ~mods directory.
          */
         queryModPath: () => MODS_DIR,
-        logo: 'gameart.jpg',
+        logo: 'gameart.png',
         /**
          * Return the game launcher executable file name.
          *
