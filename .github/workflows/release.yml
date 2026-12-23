@@ -25,18 +25,14 @@ jobs:
       - name: Lint gate
         run: npm run lint
 
+      - name: Build bundle
+        run: npm run build
+
       - name: Package extension
         run: |
-          zip "guns-of-eschaton-vortex-${GITHUB_REF_NAME}.zip" \
+          zip -j "guns-of-eschaton-vortex-${GITHUB_REF_NAME}.zip" \
+            dist/index.js \
             package.json \
-            index.js \
-            game.js \
-            discovery.js \
-            utils.js \
-            vortex-api.js \
-            paks.js \
-            ue4ss.js \
-            dll.js \
             info.json \
             gameart.png
 
