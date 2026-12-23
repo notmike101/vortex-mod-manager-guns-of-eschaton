@@ -21,9 +21,9 @@ entry.
 ## Releases
 
 Pushing a `v*` tag (e.g. `v1.2.0`) runs
-[`.github/workflows/release.yml`](.github/workflows/release.yml): it installs
-dependencies, runs the ESLint gate, zips the deployable files, and publishes a GitHub
-release containing the zip.
+dependencies, runs the ESLint gate, builds the minified single-file bundle, and zips
+the four distribution files (`index.js`, `package.json`, `info.json`, `gameart.png`),
+publishing a GitHub release containing the zip.
 
 ```sh
 git tag v1.2.0

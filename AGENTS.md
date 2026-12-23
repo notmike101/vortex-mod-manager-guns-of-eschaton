@@ -1,7 +1,8 @@
 # Repository Guidelines
 
 Vortex (Nexus Mods mod manager) game extension for **Guns of Eschaton** (UE5, Steam app
-`3734220`). Flat, modular, **ESM-only** source with no bundler — files ship as-is.
+`3734220`). Flat, modular, **ESM-only** source; `npm run build` minifies the whole
+import graph into one distributable `dist/index.js`.
 Registers the game, two mod types (UE4SS, DLL proxy) and three installers (UE4SS, DLL,
 pak) with Vortex.
 
@@ -52,8 +53,8 @@ considered.
   documented as "only touch" / "every instruction" but implemented with `.some()`
   (any-match). The any-match behavior is what ships; establish the intended Vortex
   checker semantics before changing either side.
-- A new runtime source file must be added to the explicit zip list in
-  `.github/workflows/release.yml` (no glob).
+- The bundle is whatever `index.js`'s import graph reaches: a new runtime module must
+  be imported somewhere in that graph (esbuild pulls it in automatically; no zip list).
 - `info.json` `version` mirrors `package.json` `version` — manual, unenforced.
 
 ## Key Directories
@@ -68,12 +69,13 @@ Flat repo — runtime modules live at root. Only three subdirectories:
 
 ```sh
 npm install          # dev tooling only (zero runtime dependencies)
+npm run build        # esbuild -> dist/index.js, the distributable single file
 npm run lint         # eslint . --max-warnings 0 — the only automated gate
 node test/harness.js # full behavior suite (needs the real game; see Testing & QA)
 ```
 
-Releases: push a `v*` tag; GitHub Actions runs `npm ci`, the lint gate, zips the 11
-deployable files and publishes the release.
+Releases: push a `v*` tag; GitHub Actions runs `npm ci`, the lint gate, `npm run build`,
+zips the 4 distribution files and publishes the release.
 
 ```sh
 git tag v1.2.0
@@ -115,24 +117,26 @@ git push origin v1.2.0
 - `game.js` — every game constant (`GAME_ID`, `STEAMAPP_ID`, paths, exe names). Change
   game identity here only.
 - `vortex-api.js` — the CJS bridge (rationale in README, "Why the CJS bridge?").
-- `.github/workflows/release.yml` — its zip list **is** the deployment manifest (11
-  files; `package.json` required for `type: module`).
+- `.github/workflows/release.yml` — its zip step **is** the deployment manifest (4
+  entries: bundled `index.js` from `dist/`, `package.json`, `info.json`, `gameart.png`).
 - `info.json` — Vortex metadata manifest (name / author / version / description).
 - `test/harness.js` — behavior suite and the stubbing-mechanics reference.
-- `eslint.config.mjs` — spreads the two shared configs; no local overrides.
+- `eslint.config.mjs` — spreads the two shared configs plus a global `dist/` ignore.
 
 ## Runtime/Tooling Preferences
 
 - **Target runtime:** Vortex >= 2.12 (Electron 45, Node >= 22.12). Older Vortex lacks
   unflagged `require(esm)` and fails to load the ESM entry. The floor is documented,
   not enforced in code.
-- **Deployment:** unzip/copy the 11 release files into
+- **Deployment:** unzip the 4 release files into
   `%APPDATA%\Vortex\plugins\Guns of Eschaton Vortex Extension\` and restart Vortex.
   `package.json` must sit next to `index.js`, or Vortex parses the entry as
   CommonJS (`SyntaxError`).
 - **Dev runtime:** Node >= 22 (CI uses 22); npm with the committed lockfile (CI runs
   `npm ci`).
-- No bundler, no transpile, no build step; zero runtime dependencies.
+- **Build:** `npm run build` (esbuild, devDependency) bundles + minifies everything
+  into `dist/index.js` (single ESM file, `vortex-api` kept external, target node22);
+  zero runtime dependencies; the harness keeps testing source modules.
 - Git: feature branches with PRs into `main`; releases are cut by `v*` tags only.
 - Commit verified changes immediately after their gates pass — never leave a
   working tree holding uncommitted work. Agent commits go through the session's
