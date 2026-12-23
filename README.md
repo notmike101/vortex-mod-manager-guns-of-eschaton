@@ -20,14 +20,15 @@ entry.
 
 ## Releases
 
-Pushing a `v*` tag (e.g. `v1.2.0`) runs
+Pushing a `v*` tag (e.g. `v0.1.0`) runs
+[`.github/workflows/release.yml`](.github/workflows/release.yml): it installs
 dependencies, runs the ESLint gate, builds the minified single-file bundle, and zips
 the four distribution files (`index.js`, `package.json`, `info.json`, `gameart.png`),
 publishing a GitHub release containing the zip.
 
 ```sh
-git tag v1.2.0
-git push origin v1.2.0
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 ## Development
@@ -36,6 +37,7 @@ Requirements: Node >= 22.
 
 ```sh
 npm install
+npm run build         # esbuild -> dist/index.js, the distributable single file
 npm run lint          # ESLint 9 gate, zero warnings allowed
 node test/harness.js  # exercises every code path against the real game install
 ```

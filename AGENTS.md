@@ -59,11 +59,12 @@ considered.
 
 ## Key Directories
 
-Flat repo — runtime modules live at root. Only three subdirectories:
+Flat repo — runtime modules live at root. Only three committed subdirectories:
 
 - `test/` — behavior harness (never deployed)
 - `.github/workflows/` — release workflow (never deployed)
 - `.omp/` — agent tooling config (local, gitignored, never deployed)
+- `dist/` — build output from `npm run build` (generated, gitignored, never committed)
 
 ## Development Commands
 
@@ -78,8 +79,8 @@ Releases: push a `v*` tag; GitHub Actions runs `npm ci`, the lint gate, `npm run
 zips the 4 distribution files and publishes the release.
 
 ```sh
-git tag v1.2.0
-git push origin v1.2.0
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 ## Code Conventions & Common Patterns
@@ -144,6 +145,12 @@ git push origin v1.2.0
 - Keep `.github/workflows/*` edits in a commit of their own, separate from code
   changes: GitHub App identities are rejected pushing workflow files without the
   `workflows` permission, and a mixed commit stalls the whole push.
+- Keep the checkout synced: `git fetch origin --prune --tags` and fast-forward local
+  `main` to `origin/main` at session start and before branching — working off a stale
+  local `main` has caused an 11-commit drift before.
+- When a merged branch is deleted (local or remote), also remove its worktree
+  (`git worktree remove <path>`, then `git worktree prune`); never leave orphaned
+  worktrees or branches behind.
 - Pull requests follow `.github/pull_request_template.md` exactly: keep every
   section heading and checkbox, fill each section in, and do not delete, rename
   or reorder them. A PR that skips or trims the template is not reviewable and
