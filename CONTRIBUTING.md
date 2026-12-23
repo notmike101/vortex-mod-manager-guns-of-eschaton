@@ -18,7 +18,7 @@ You do not need to know the Vortex API to start. We do not promise review turnar
 - **Bugs and mod-support requests:** open a GitHub issue. Include the Vortex version, game version, a link to the mod archive, the exact steps, expected vs. actual behavior, and what the Vortex log showed. Steps you used to reproduce beat adjectives like "broken".
 - **Bigger changes** (new mod types, new installers, deployment-path changes): open an issue to discuss before writing code.
 - **Questions:** GitHub issues are fine; ask early.
-- **Security:** never file a public issue. Use GitHub private vulnerability reporting (the repo's Security tab) if it is enabled; otherwise contact the maintainer (notmike101) through their Nexus Mods profile.
+- **Security:** never file a public issue for a vulnerability. This repo has no private reporting channel yet (no SECURITY.md, no Security-tab reporting); hold disclosure until the maintainer establishes one.
 
 ## Setup: your first reproducible step
 
