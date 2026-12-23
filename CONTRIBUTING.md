@@ -28,6 +28,7 @@ Requirements: Node.js >= 22 (CI uses 22) and Git. The lint gate needs nothing el
 git clone https://github.com/notmike101/vortex-mod-manager-guns-of-eschaton.git vortex-game-extension
 cd vortex-game-extension
 npm ci          # dev tooling only; the extension itself has zero runtime dependencies
+npm run build   # esbuild -> dist/index.js, the distributable single file
 npm run lint    # eslint --max-warnings 0 — the gate every PR must pass
 ```
 
@@ -39,13 +40,13 @@ node test/harness.js   # prints ALL TESTS PASSED on success
 
 The harness exercises registration, installers and deployment against a real install at `C:/Games/steam/steamapps/common/GunsOfEschaton` (hardcoded in `test/harness.js`), and its gameart dimension check shells out to Windows PowerShell. It cannot run without the game; CI runs lint only.
 
-Try it in Vortex: copy the release files (the list in `.github/workflows/release.yml`) into `%APPDATA%\Vortex\plugins\<folder>\`, keeping `package.json` next to `index.js`, then restart Vortex and check that the game is discovered and mods install. Vortex >= 2.12 is required.
+Try it in Vortex: run `npm run build`, then copy the four release files (`dist/index.js` renamed to `index.js`, plus `package.json`, `info.json`, `gameart.png`) into `%APPDATA%\Vortex\plugins\<folder>\`, keeping `package.json` next to `index.js`, then restart Vortex and check that the game is discovered and mods install. Vortex >= 2.12 is required.
 
 ## Code conventions
 
 AI agents: read and follow [`AGENTS.md`](AGENTS.md) before making changes — it is the module map and the rule source: flat ESM modules, JSDoc on every function, import ordering, the unicorn bans, no try/catch in runtime modules, and the rule that `vortex-api.js` is the only CJS bridge. Invariants worth memorizing:
 
-- Every new runtime source file must be added to the zip list in `.github/workflows/release.yml`.
+- A new runtime module is bundled automatically as long as `index.js`'s import graph reaches it — esbuild pulls imports in, so there is no zip list to update (see `AGENTS.md`, Gotchas).
 - Normalize paths with `toPosix` before any `path.posix` prefix math.
 - Installer priorities stay in the 20-100 band (smaller number wins).
 
